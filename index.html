@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Süleyman & Aylin ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cam Efekti Kart */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 107, 129, 0.3);
+            width: 380px;
+            max-width: 90%;
+            text-align: center;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        /* Fotoğraf Slayt Alanı */
+        .photo-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 5px solid #ff6b81;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .photo-container img.active {
+            opacity: 1;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+
+        .special-date {
+            background: #ff6b81;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .letter {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 25px;
+            text-align: left;
+            border-left: 3px solid #ff6b81;
+            padding-left: 15px;
+        }
+
+        .btn-music {
+            background: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn-music:hover {
+            background: #d63384;
+            transform: scale(1.05);
+        }
+
+        /* Animasyonlu Kalpler */
+        .heart-float {
+            position: fixed;
+            bottom: -50px;
+            background-color: rgba(255, 107, 129, 0.6);
+            height: 20px;
+            width: 20px;
+            transform: rotate(-45deg);
+            animation: float-up 6s linear infinite;
+            z-index: 1;
+        }
+
+        .heart-float::before, .heart-float::after {
+            content: "";
+            position: absolute;
+            background-color: inherit;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .heart-float::before { top: -10px; left: 0; }
+        .heart-float::after { left: 10px; top: 0; }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(-45deg) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="photo-container">
+            <img src="https://docs.google.com/uc?export=open&id=1t9IkrmyOtlnxc5pBqKlEOxjf1RqGnSS5" class="active" alt="Aylin & Süleyman 1">
+            <img src="https://docs.google.com/uc?export=open&id=1Rmbbz5qjJ7afttkwAvUxNE_sguqpFcDd" alt="Aylin & Süleyman 2">
+        </div>
+
+        <h1>Süleyman & Aylin</h1>
+        <div class="special-date">01.08.2025 ❤️</div>
+
+        <div class="letter">
+            Canım Aylin'im,<br><br>
+            Hayatıma girdiğin günden beri her şey çok daha anlamlı. Bu küçük sayfa sana olan sevgimin bir simgesi olsun. 01.08.2025 bizim için her zaman çok özel kalacak. Seni çok seviyorum!
+        </div>
+
+        <button class="btn-music" onclick="toggleAudio()">🎵 Müziği Başlat</button>
+        
+        <audio id="loveSong" loop>
+            <source src="https://docs.google.com/uc?export=open&id=1151XMu0mhvJHoOhR2kP2ul2JWosOZp6x" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // Müzik Kontrolü
+        const song = document.getElementById('loveSong');
+        const btn = document.querySelector('.btn-music');
+
+        function toggleAudio() {
+            if (song.paused) {
+                song.play();
+                btn.innerHTML = "⏸ Müziği Durdur";
+            } else {
+                song.pause();
+                btn.innerHTML = "🎵 Müziği Başlat";
+            }
+        }
+
+        // Fotoğraf Slayt Gösterisi (Her 3 saniyede bir)
+        let index = 0;
+        const photos = document.querySelectorAll('.photo-container img');
+        setInterval(() => {
+            photos[index].classList.remove('active');
+            index = (index + 1) % photos.length;
+            photos[index].classList.add('active');
+        }, 3000);
+
+        // Arka Plandaki Kalpler
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
